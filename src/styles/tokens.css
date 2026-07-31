@@ -1,0 +1,113 @@
+/*
+ * Design tokens — warm editorial palette, forest green on cream.
+ *
+ * The whole thing is built on a paper-white background rather than pure white so it reads
+ * as printed matter rather than a dashboard. One confident accent (deep evergreen), one
+ * secondary (weathered brass), and everything else is ink at varying opacity.
+ */
+
+:root {
+  /* Paper */
+  --paper: #faf6ef;
+  --paper-raised: #fffdf9;
+  --paper-sunk: #f2ece1;
+  --paper-edge: #e4dbcb;
+
+  /* Ink */
+  --ink: #1c1a17;
+  --ink-soft: #4a453d;
+  --ink-faint: #7d766a;
+  --ink-ghost: #a9a294;
+
+  /* Accent — evergreen */
+  --accent: #1f4d3a;
+  --accent-bright: #2e6f52;
+  --accent-soft: #d9e5dd;
+  --accent-wash: rgba(31, 77, 58, 0.07);
+
+  /* Secondary — weathered brass, for the middle rank tier */
+  --brass: #a8813c;
+  --brass-soft: #f0e4cd;
+
+  /* Medals for the top three */
+  --medal-1: #c9a227;
+  --medal-2: #a9a6a0;
+  --medal-3: #b07d43;
+
+  /* Type */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Space */
+  --gap-xs: 0.25rem;
+  --gap-sm: 0.5rem;
+  --gap: 1rem;
+  --gap-md: 1.5rem;
+  --gap-lg: 2.5rem;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(28, 26, 23, 0.05), 0 1px 3px rgba(28, 26, 23, 0.04);
+  --shadow: 0 2px 6px rgba(28, 26, 23, 0.06), 0 6px 16px rgba(28, 26, 23, 0.05);
+  --shadow-lg: 0 4px 12px rgba(28, 26, 23, 0.08), 0 16px 40px rgba(28, 26, 23, 0.1);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Respect a stated preference for less motion — the re-sort animation is the main offender. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

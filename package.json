@@ -1,0 +1,26 @@
+{
+  "name": "lucys-list",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A visual way to explore selective colleges in the Northeast",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate:data && vite build",
+    "preview": "vite preview",
+    "build:data": "node scripts/build-data.mjs && node scripts/fetch-title2.mjs && node scripts/merge-data.mjs && node scripts/validate-data.mjs",
+    "merge:data": "node scripts/merge-data.mjs && node scripts/validate-data.mjs",
+    "validate:data": "node scripts/validate-data.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^11.11.17",
+    "leaflet": "^1.9.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
+  }
+}
